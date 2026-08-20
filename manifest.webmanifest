@@ -1,9 +1,0 @@
-{
-  "name": "Poetry 365",
-  "short_name": "Poetry 365",
-  "start_url": ".",
-  "display": "standalone",
-  "background_color": "#f7f4ee",
-  "theme_color": "#f7f4ee",
-  "description": "A rotating 365-day poetry reading journey."
-}
