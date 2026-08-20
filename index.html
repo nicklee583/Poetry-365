@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Poetry 365">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Poetry 365</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">A YEAR OF POETRY</div><h1>Poetry 365</h1></div><button id="settings" class="icon">⚙︎</button></header>
+<main>
+<section class="card hero"><div class="eyebrow" id="label"></div><h2 id="title"></h2><div class="meta" id="meta"></div><p id="intro"></p>
+<div class="actions"><button id="read" class="primary">Read Poem ↗</button><button id="done" class="secondary">Mark Complete</button></div></section>
+<section class="card"><div class="row"><strong>Your year</strong><span id="progress"></span></div><div class="bar"><div id="bar"></div></div></section>
+<section class="card"><div class="row"><strong>365-day path</strong><button id="today" class="text">Today</button></div><div id="calendar" class="calendar"></div></section>
+</main>
+<nav><button class="active">Today</button><button id="calNav">Calendar</button></nav>
+<div id="sheet" class="sheet hidden"><div class="sheetbox"><div class="row"><h3>Poetry 365</h3><button id="close" class="icon">✕</button></div>
+<p class="small">Today, <strong>August 19, 2026</strong>, is Day 1. The rotation advances one day at each local midnight.</p>
+<button id="reset" class="danger">Reset progress</button></div></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>

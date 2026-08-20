@@ -1,0 +1,10 @@
+const START=new Date(2026,7,19);
+const KEY="poetry365-v1";
+let state=JSON.parse(localStorage.getItem(KEY)||'{"done":[],"manualDay":null}');
+const $=id=>document.getElementById(id);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+function dayIndex(){if(state.manualDay)return state.manualDay;const n=new Date();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.max(1,Math.min(365,Math.floor((t-START)/86400000)+1))}
+function e(n){return CURRICULUM[n-1]}
+function render(){const n=dayIndex(),p=e(n);$("label").textContent=`Day ${n} · ${p.topic}`;$("title").textContent=p.title;$("meta").textContent=p.author;$("intro").textContent=`Today’s focus: ${p.focus}.`;$("done").textContent=state.done.includes(n)?"Completed ✓":"Mark Complete";$("read").onclick=()=>alert("This version keeps the reading curriculum and app shell together; the poem link can be connected to its Poetry Foundation page in the next editorial pass.");$("done").onclick=()=>{state.done=state.done.includes(n)?state.done.filter(x=>x!==n):[...state.done,n];save();render()};$("progress").textContent=`${state.done.length} / 365`;$("bar").style.width=Math.round(state.done.length/365*100)+"%";renderCal(n)}
+function renderCal(today){const c=$("calendar");c.innerHTML="";for(let n=1;n<=365;n++){const b=document.createElement("button");b.className="day"+(state.done.includes(n)?" done":"")+(n===today?" today":"");b.textContent=n;b.onclick=()=>{state.manualDay=n;save();render()};c.appendChild(b)}}
+$("today").onclick=()=>{state.manualDay=null;save();render()};$("settings").onclick=()=>$("sheet").classList.remove("hidden");$("close").onclick=()=>$("sheet").classList.add("hidden");$("reset").onclick=()=>{if(confirm("Reset progress?")){state={done:[],manualDay:null};save();$("sheet").classList.add("hidden");render()}};$("calNav").onclick=()=>document.querySelector(".calendar").scrollIntoView({behavior:"smooth"});render();
